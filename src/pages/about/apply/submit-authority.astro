@@ -172,6 +172,10 @@ import FormField from '../../../components/FormField.astro';
           <button type="button" id="copy-btn" class="btn-primary w-full">Copy Markdown</button>
           <a id="open-gh-btn" href="https://github.com/iso24229/proposals/issues/new" target="_blank" rel="noopener" class="block text-center px-3 py-2 text-sm font-medium rounded-sm border border-ink text-ink hover:bg-paper-raised transition-colors">Open GitHub issue</a>
         </div>
+        <div id="gh-gate" class="hidden mt-2 rounded-sm border border-gold/60 dark:border-gold-bright/60 p-3" role="alert" tabindex="-1">
+          <p class="eyebrow text-ink mb-1">Not ready to submit</p>
+          <ul id="gh-gate-list" class="list-disc pl-4 text-xs text-ink-muted space-y-0.5"></ul>
+        </div>
       </div>
     </aside>
   </div>
@@ -186,6 +190,39 @@ import FormField from '../../../components/FormField.astro';
       form.querySelectorAll('input, textarea, select').forEach((el) => {
         el.addEventListener('input', regenerate);
         el.addEventListener('change', regenerate);
+      });
+
+      const ghBtn = document.getElementById('open-gh-btn');
+      const gateEl = document.getElementById('gh-gate');
+      const gateList = document.getElementById('gh-gate-list');
+      let gate = { ready: false, missing: [] };
+
+      function syncGate() {
+        if (ghBtn) {
+          ghBtn.setAttribute('aria-disabled', String(!gate.ready));
+          ghBtn.classList.toggle('btn-primary', gate.ready);
+          ghBtn.classList.toggle('opacity-50', !gate.ready);
+          ghBtn.classList.toggle('cursor-not-allowed', !gate.ready);
+        }
+        if (gateEl) gateEl.classList.toggle('hidden', gate.ready);
+      }
+
+      ghBtn?.addEventListener('click', (e) => {
+        if (gate.ready) return;
+        e.preventDefault();
+        const list = gate.missing.length ? gate.missing : ['Some fields need attention'];
+        if (gateList) {
+          gateList.replaceChildren(...list.map((m) => {
+            const li = document.createElement('li');
+            li.textContent = m;
+            return li;
+          }));
+        }
+        if (gateEl) {
+          gateEl.classList.remove('hidden');
+          gateEl.focus();
+          gateEl.scrollIntoView({ block: 'center' });
+        }
       });
 
       function val(id) {
@@ -307,10 +344,23 @@ import FormField from '../../../components/FormField.astro';
         }
 
         const issues = validate(d);
+        const termsOk = Array.from(form.querySelectorAll('input[type="checkbox"]')).every((c) => c.checked);
+        const nativeInvalid = !form.checkValidity() || !!document.querySelector('.field-invalid');
+        let missing = issues.map((i) => i.replace(/^Missing: /, 'Required: '));
+        if (!termsOk) missing.push('Submission terms checkboxes required');
+        if (!missing.length && nativeInvalid) {
+          const hasComboError = !!document.querySelector('.field-invalid');
+          missing = hasComboError
+            ? ['Select a valid value from the identifier dropdown fields']
+            : Array.from(form.querySelectorAll(':invalid')).map((el) =>
+                'Field needs attention: ' + (el.placeholder || el.id));
+        }
+        gate = { ready: issues.length === 0 && termsOk && !nativeInvalid, missing };
+
         const list = document.getElementById('validation-list');
         if (list) {
-          if (issues.length === 0) list.innerHTML = '<li class="text-ink">✓ All required fields filled</li>';
-          else list.innerHTML = issues.slice(0, 8).map((i) => `<li class="text-ink-muted">— ${escapeHtml(i)}</li>`).join('') + (issues.length > 8 ? `<li class="text-ink-subtle">+ ${issues.length - 8} more</li>` : '');
+          if (gate.ready) list.innerHTML = '<li class="text-ink">✓ All required fields filled — ready to submit.</li>';
+          else list.innerHTML = missing.slice(0, 8).map((i) => `<li class="text-ink-muted">— ${escapeHtml(i)}</li>`).join('') + (missing.length > 8 ? `<li class="text-ink-subtle">+ ${missing.length - 8} more</li>` : '');
         }
 
         let checksum = '';
@@ -325,12 +375,13 @@ import FormField from '../../../components/FormField.astro';
         const ckEl = document.getElementById('checksum');
         if (ckEl) ckEl.textContent = checksum || '—';
 
-        const ghBtn = document.getElementById('open-gh-btn');
-        if (ghBtn) {
+        const ghLink = document.getElementById('open-gh-btn');
+        if (ghLink) {
           const title = d.authName ? `[Authority Proposal] ${d.authName}` : '[Authority Proposal]';
           const url = `https://github.com/iso24229/proposals/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(md)}`;
-          ghBtn.setAttribute('href', url);
+          ghLink.setAttribute('href', url);
         }
+        syncGate();
 
         const copyBtn = document.getElementById('copy-btn');
         if (copyBtn) {
