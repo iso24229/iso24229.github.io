@@ -167,7 +167,7 @@ const FIELD = 'w-full px-3 py-2 border border-rule rounded-sm bg-paper text-ink 
           <div class="space-y-2 p-4 border border-rule rounded-sm">
             <p class="eyebrow">Source {n} *</p>
             <input id={`demo-${n}-title`} type="text" required placeholder="Title" class="form-input" />
-            <input id={`demo-${n}-url`} type="text" placeholder="URL or citation" class="form-input form-input-mono" />
+            <input id={`demo-${n}-url`} type="text" required placeholder="URL or citation" class="form-input form-input-mono" />
             <input id={`demo-${n}-usage`} type="text" required placeholder="One sentence: how it uses the system" class="form-input" />
           </div>
         ))}
@@ -633,6 +633,9 @@ const FIELD = 'w-full px-3 py-2 border border-rule rounded-sm bg-paper text-ink 
           if (!data.demo1Title) items.push('Demonstrative source 1 title required');
           if (!data.demo2Title) items.push('Demonstrative source 2 title required');
           if (!data.demo3Title) items.push('Demonstrative source 3 title required');
+          if (!data.demo1Url) items.push('Demonstrative source 1 URL/citation required');
+          if (!data.demo2Url) items.push('Demonstrative source 2 URL/citation required');
+          if (!data.demo3Url) items.push('Demonstrative source 3 URL/citation required');
           if (!data.justification) items.push('Justification required');
           if (data.examples.length === 0) items.push('At least one example conversion required');
           if (!Array.from(form.querySelectorAll('input[type="checkbox"]')).every((c) => c.checked)) {
