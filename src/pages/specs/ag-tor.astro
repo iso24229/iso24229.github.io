@@ -13,7 +13,15 @@ const tocItems = [{ "id": "ra",
   { "id": "reservation",
   "label": "A.5 Reservation" },
   { "id": "advice",
-  "label": "A.6 Advice" }];
+  "label": "A.6 Advice" },
+  { "id": "membership",
+  "label": "Membership and officers" },
+  { "id": "principles",
+  "label": "Principles of operation" },
+  { "id": "identifiers",
+  "label": "Identifier allocation practice" },
+  { "id": "procedures",
+  "label": "Working procedures" }];
 ---
 
 <Layout title="Advisory Group — Terms of Reference">
@@ -147,15 +155,77 @@ const tocItems = [{ "id": "ra",
     </p>
   </section>
 
+  <section id="membership" class="border-t border-line py-8">
+    <h2 class="text-2xl font-semibold mb-3">Membership and officers</h2>
+    <p class="text-sm text-ink-subtle mb-3">Adopted at the first meeting of the Advisory Group, 2026-11-27.</p>
+    <p>
+      The Advisory Group consists of seven members appointed by the Registration Authority:
+      Stephanie Alley (NGA / BGN-PCGN), Catherine Cheetham (PCGN), Christopher Hanson
+      (NGA / BGN-PCGN), Jan Kučera, Peeter Päll (ISO/TC 46 representative),
+      Ulrike Severin (German National Library), and Ronald Tse (convenor).
+    </p>
+    <p class="mt-3">
+      The convenor convenes the meetings, sets their agenda, and ensures that decisions and
+      their rationale are recorded. Decisions are taken asynchronously through comments on
+      deliberation issues in the private decisions repository, and the authorship of a comment
+      is the verifiable record of who approved.
+    </p>
+  </section>
+
+  <section id="principles" class="border-t border-line py-8">
+    <h2 class="text-2xl font-semibold mb-3">Principles of operation</h2>
+    <p class="text-sm text-ink-subtle mb-3">Adopted so that participation remains open to all interested parties, including academics, and so that decisions are reached through the application of published criteria rather than through negotiation.</p>
+    <ol class="list-decimal pl-6 space-y-2 text-ink-muted">
+      <li>Registration decisions apply the published criteria exclusively. The AG registers a proposal that satisfies the criteria, and a refusal states in writing the specific criterion that the proposal does not satisfy.</li>
+      <li>The AG does not remove entries from the register. A code is deprecated, superseded, or reserved, and a published URN remains resolvable and citable.</li>
+      <li>Any person with a GitHub account may submit a proposal, comment on it, and observe the process, without fee or membership. The register data is published in machine-readable form and is freely accessible.</li>
+      <li>Each deliberation reaches an outcome within 60 days of the date on which the proposal is declared ready for the Advisory Group: an approval, a rejection, or an explicit deferral that names the outstanding issue and sets a new date.</li>
+      <li>An amendment to these principles or to the registration criteria requires a two-thirds vote of the Advisory Group and a public comment period.</li>
+      <li>The user-assigned <code>zz-</code> prefix defined in clause 4 remains available to all users at all times, which allows interoperability to proceed independently of any deliberation that is still in progress.</li>
+    </ol>
+  </section>
+
+  <section id="identifiers" class="border-t border-line py-8">
+    <h2 class="text-2xl font-semibold mb-3">Identifier allocation practice</h2>
+    <p class="text-sm text-ink-subtle mb-3">Proposed by Peeter Päll, amended at the first meeting (2026-11-27).</p>
+    <ol class="list-decimal pl-6 space-y-2 text-ink-muted">
+      <li>Authority codes may use both upper and lower case letters to form abbreviations, as in standard language use.</li>
+      <li>Institutions related to specific countries start with the two-letter code of the country from ISO 3166, followed by a hyphen and the abbreviation itself (for example <code>US-BGN</code>, <code>JP-GIA</code>).</li>
+      <li>Other institutions (international, regional) do not start with two-letter codes like country codes (for example <code>UN</code>, <code>ISO</code>, <code>BGN-PCGN</code>).</li>
+      <li>Upper case abbreviations do not exceed four letters.</li>
+      <li>An ISO 3166-1 alpha-2 code is used alone only for government entities. The abbreviation that an organization uses itself is preferred when an identifier is allocated; identifiers can be changed later through aliases or relationships, and the previously assigned identifier stays reserved (Annex A.3).</li>
+    </ol>
+  </section>
+
+  <section id="procedures" class="border-t border-line py-8">
+    <h2 class="text-2xl font-semibold mb-3">Working procedures</h2>
+    <p>
+      Proposals enter through the public proposals repository, the RA triages them for
+      completeness, and each ready proposal is mirrored into a private deliberation issue,
+      where the members vote by comment. The outcome label is the act of decision: automation
+      posts the outcome on the public proposal and, for an approval, opens the import to the
+      register. Approved entries enter the register as <code>proposed</code> and become
+      <code>accepted</code> after a public review period.
+    </p>
+    <p class="mt-3">
+      The AG meets quarterly, and most work is carried out on GitHub issues and approvals;
+      each deliberation reaches an outcome within approximately 60 days of triage. Decisions
+      are processed in this order: authorities are approved first; the systems of an approved
+      authority are then brought by its representing member; and the AG manages directly the
+      entries of inactive authorities and the Varia systems.
+    </p>
+  </section>
+
   <section id="this-site" class="border-t border-line py-8">
     <h2 class="text-2xl font-semibold mb-3">About this register deployment</h2>
     <p>
       This website is the operational deployment of the ISO 24229 register,
       maintained at <a href={repoUrls.register} class="underline">{repoUrls.register}</a>.
       The Registration Authority is <a href={externalLinks.calconnect} class="underline">CalConnect</a>, designated by ISO. The register is operated by <a href={externalLinks.ribose} class="underline">Ribose</a>.
-      We have adopted a bimonthly meeting cadence (operational choice, not
-      mandated by the standard) and require each authority to designate two
-      authorised persons (also an operational choice for accountability).
+      We have adopted a quarterly meeting cadence, asynchronous decision-making
+      with an outcome within approximately 60 days, and a requirement that each
+      authority designates two authorised persons (operational choices for
+      accountability, not mandated by the standard).
     </p>
   </section>
     </div>
